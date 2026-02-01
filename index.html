@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine, Zu?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ffafcc, #ffccd5);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            transition: background 1s ease;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(214, 51, 132, 0.3);
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff4d6d;
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease;
+        }
+        
+        .container.celebrating {
+            border-color: #ff3366;
+            box-shadow: 0 15px 40px rgba(255, 51, 102, 0.5);
+            transform: scale(1.02);
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .name {
+            color: #d63384;
+            font-size: 4rem;
+            font-family: 'Dancing Script', cursive;
+            margin: 5px 0 30px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .subtitle {
+            color: #d63384;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+        }
+        
+        .subtitle::before, .subtitle::after {
+            content: "❤";
+            margin: 0 15px;
+            color: #ff4d6d;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+            position: relative;
+            height: 180px;
+            flex-wrap: wrap;
+        }
+        
+        .button-wrapper {
+            position: absolute;
+            transition: all 0.3s ease-out;
+            z-index: 5;
+        }
+        
+        .valentine-button {
+            padding: 22px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            text-align: center;
+            letter-spacing: 1px;
+            overflow: hidden;
+        }
+        
+        .valentine-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .valentine-button:hover::before {
+            left: 100%;
+        }
+        
+        #yesButton {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: 3px solid #ff335c;
+        }
+        
+        #noButton {
+            background: linear-gradient(45deg, #5b86e5, #36d1dc);
+            color: white;
+            border: 3px solid #4a9eff;
+        }
+        
+        .valentine-button:active {
+            transform: scale(0.95);
+        }
+        
+        .instructions {
+            color: #d63384;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: inline-block;
+            max-width: 90%;
+            line-height: 1.5;
+            border: 2px dashed #ff8fa3;
+        }
+        
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            width: 70px;
+            height: 85px;
+            border-radius: 50%;
+            bottom: -100px;
+            z-index: 2;
+            box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            bottom: -65px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+        
+        .balloon1 { background: radial-gradient(circle at 30% 30%, #ff4d6d, #ff002b); }
+        .balloon2 { background: radial-gradient(circle at 30% 30%, #ff8fa3, #ff4d6d); }
+        .balloon3 { background: radial-gradient(circle at 30% 30%, #ffccd5, #ff8fa3); }
+        .balloon4 { background: radial-gradient(circle at 30% 30%, #ff758f, #ff4d6d); }
+        .balloon5 { background: radial-gradient(circle at 30% 30%, #ffafcc, #ff8fa3); }
+        .balloon6 { background: radial-gradient(circle at 30% 30%, #ff4d6d, #ff002b); }
+        .balloon7 { background: radial-gradient(circle at 30% 30%, #ff8fa3, #ff4d6d); }
+        .balloon8 { background: radial-gradient(circle at 30% 30%, #ffccd5, #ff8fa3); }
+        
+        /* Hearts */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 28px;
+            opacity: 0.8;
+            z-index: 1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Floating animation for balloons */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                bottom: -100px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                bottom: 120vh;
+                opacity: 0.7;
+            }
+        }
+        
+        /* Floating animation for hearts */
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translate(15px, -20px) rotate(90deg) scale(1.1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(0, -40px) rotate(180deg) scale(1);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translate(-15px, -20px) rotate(270deg) scale(1.1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+                opacity: 0.7;
+            }
+        }
+        
+        /* Heart explosion animation */
+        @keyframes heartExplosion {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            20% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Special message */
+        .message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            text-align: center;
+            border: 10px solid #ff4d6d;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+        
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .message h2 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .message p {
+            color: #d63384;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .close-btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+        
+        /* Yes celebration message */
+        .yes-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(255, 51, 102, 0.5);
+            z-index: 200;
+            text-align: center;
+            border: 12px solid #ff3366;
+            max-width: 550px;
+            width: 90%;
+            animation: celebrateIn 0.8s ease-out;
+        }
+        
+        @keyframes celebrateIn {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            70% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .yes-message h2 {
+            color: #ff3366;
+            margin-bottom: 25px;
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .yes-message p {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+        
+        .yes-message .date-text {
+            color: #d63384;
+            font-size: 2rem;
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: linear-gradient(45deg, #fff5f7, #ffe8ec);
+            border-radius: 15px;
+            display: inline-block;
+            border: 3px dashed #ff8fa3;
+            animation: datePulse 2s infinite;
+        }
+        
+        @keyframes datePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: #ff4d6d;
+            font-size: 1rem;
+            z-index: 10;
+            padding: 0 20px;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .valentine-button {
+                padding: 18px 35px;
+                font-size: 1.5rem;
+                min-width: 160px;
+            }
+            
+            .buttons-container {
+                height: 220px;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .button-wrapper {
+                position: relative;
+                margin-bottom: 15px;
+            }
+            
+            .instructions {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+            
+            .balloon {
+                width: 50px;
+                height: 65px;
+            }
+            
+            .heart {
+                font-size: 20px;
+            }
+            
+            .yes-message {
+                padding: 40px 30px;
+            }
+            
+            .yes-message h2 {
+                font-size: 2.5rem;
+            }
+            
+            .yes-message p {
+                font-size: 1.5rem;
+            }
+            
+            .yes-message .date-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .valentine-button {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+                min-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>Will You Be My Valentine</h1>
+        <div class="name">Zu?</div>
+        <p class="subtitle">The buttons will try to escape when you try to click them!</p>
+        
+        <div class="buttons-container">
+            <div class="button-wrapper" id="yesWrapper">
+                <button class="valentine-button" id="yesButton">
+                    <i class="fas fa-heart"></i> YES <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            <div class="button-wrapper" id="noWrapper">
+                <button class="valentine-button" id="noButton">
+                    <i class="fas fa-times"></i> NO <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <p class="instructions">Try to catch the buttons! They will move away when your cursor gets close to them.</p>
+    </div>
+    
+    <!-- Balloons -->
+    <div class="balloon balloon1"></div>
+    <div class="balloon balloon2"></div>
+    <div class="balloon balloon3"></div>
+    <div class="balloon balloon4"></div>
+    <div class="balloon balloon5"></div>
+    <div class="balloon balloon6"></div>
+    <div class="balloon balloon7"></div>
+    <div class="balloon balloon8"></div>
+    
+    <!-- No button message -->
+    <div class="message" id="noMessage">
+        <h2>You caught me!</h2>
+        <p>But you should try the YES button instead! 😉</p>
+        <button class="close-btn" id="closeNoMessage">OK, I'll try YES!</button>
+    </div>
+    
+    <!-- Yes button celebration message -->
+    <div class="yes-message" id="yesMessage">
+        <h2>Yay! You said YES! 🎉</h2>
+        <p>That's what I expected! 🤭</p>
+        <p>See you soon on a date! ❤️</p>
+        <div class="date-text">
+            <i class="fas fa-calendar-heart"></i> Can't wait! <i class="fas fa-calendar-heart"></i>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Made with <i class="fas fa-heart" style="color:#ff4d6d;"></i> for my special Zu
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesWrapper = document.getElementById('yesWrapper');
+            const noWrapper = document.getElementById('noWrapper');
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const mainContainer = document.getElementById('mainContainer');
+            const noMessage = document.getElementById('noMessage');
+            const yesMessage = document.getElementById('yesMessage');
+            const closeNoMessage = document.getElementById('closeNoMessage');
+            
+            // Set initial positions
+            let yesX = window.innerWidth / 2 - 250;
+            let yesY = window.innerHeight / 2 - 50;
+            let noX = window.innerWidth / 2 + 50;
+            let noY = window.innerHeight / 2 + 30;
+            
+            // Adjust for mobile
+            if (window.innerWidth <= 768) {
+                yesX = window.innerWidth / 2 - yesButton.offsetWidth / 2;
+                yesY = window.innerHeight / 2 - 120;
+                noX = window.innerWidth / 2 - noButton.offsetWidth / 2;
+                noY = window.innerHeight / 2 + 30;
+                
+                // Stack buttons for mobile
+                yesWrapper.style.position = 'relative';
+                noWrapper.style.position = 'relative';
+                yesWrapper.style.left = '0';
+                yesWrapper.style.top = '0';
+                noWrapper.style.left = '0';
+                noWrapper.style.top = '0';
+                yesWrapper.style.marginBottom = '20px';
+            } else {
+                yesWrapper.style.left = yesX + 'px';
+                yesWrapper.style.top = yesY + 'px';
+                noWrapper.style.left = noX + 'px';
+                noWrapper.style.top = noY + 'px';
+            }
+            
+            // Movement speed
+            const speed = 35;
+            let isMobile = window.innerWidth <= 768;
+            let yesClicked = false;
+            
+            // Function to move button away from cursor
+            function moveButton(wrapper, button, event) {
+                if (isMobile || yesClicked) return; // Don't move buttons after YES is clicked
+                
+                const rect = button.getBoundingClientRect();
+                const buttonCenterX = rect.left + rect.width / 2;
+                const buttonCenterY = rect.top + rect.height / 2;
+                
+                // Calculate distance from cursor to button center
+                const dx = event.clientX - buttonCenterX;
+                const dy = event.clientY - buttonCenterY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                // If cursor is close to the button, move it away
+                if (distance < 150) {
+                    // Calculate new position
+                    let newX = parseFloat(wrapper.style.left) - (dx / distance) * speed;
+                    let newY = parseFloat(wrapper.style.top) - (dy / distance) * speed;
+                    
+                    // Keep button within viewport with margin
+                    const margin = 20;
+                    newX = Math.max(margin, Math.min(newX, window.innerWidth - button.offsetWidth - margin));
+                    newY = Math.max(margin, Math.min(newY, window.innerHeight - button.offsetHeight - margin));
+                    
+                    // Apply new position
+                    wrapper.style.left = newX + 'px';
+                    wrapper.style.top = newY + 'px';
+                    
+               
